@@ -1,0 +1,64 @@
+# PlayerSettingsBridge - connects PlayerSettings toggles to your other plugins.
+# After editing: /psbridge reload
+
+features:
+  public-chat: true          # public_chat: stop receiving public chat
+  chat-server-message: true  # chat_server_message: stop receiving broadcasts
+  player-visibility: true    # player_visibility: hide other players
+  scoreboard: true           # scoreboard: uses TAB commands below
+  # hotbar_server_message OFF = ALL action bar messages are hidden (pay, auction, etc. too)
+  hotbar-block-all: true
+
+messages:
+  blocked: "<red><player> has <setting> turned off."
+
+scoreboard:
+  off-command: "tab scoreboard off %player%"
+  on-command: "tab scoreboard on %player%"
+
+# Commands refused when the TARGET player has the toggle OFF.
+# target-arg counts from the first argument after the command (or after 'subcommand').
+command-rules:
+  private_message:
+    commands: [msg, tell, w, whisper, m, dm, pm]
+    target-arg: 0
+  tpa_requests:
+    commands: [tpa, tpask, call]
+    target-arg: 0
+  tpa_here_requests:
+    commands: [tpahere, tpaskhere]
+    target-arg: 0
+  payments:
+    commands: [pay]
+    target-arg: 0
+  duel_requests:
+    commands: [duel]
+    target-arg: 0
+  team_invites:
+    commands: [team]
+    subcommand: invite
+    target-arg: 0
+
+# Incoming chat / action bar messages hidden when the toggle is OFF (regex on plain text).
+# where: chat | actionbar | both
+message-rules:
+  - setting: pay_alerts
+    where: both
+    regex: '(?i)(you (successfully sent|received)|ʏᴏᴜ (sᴜᴄᴄᴇssғᴜʟʟʏ sᴇɴᴛ|ʀᴇᴄᴇɪᴠᴇᴅ)) .*\$'
+  - setting: pay_alerts
+    where: actionbar
+    regex: '^[+\-]\$'
+  - setting: auction_alerts
+    where: actionbar
+    regex: '(?i)\blisted\b\s+\d+x\s+.+\s+for\s+'
+  - setting: order_notifications
+    where: both
+    regex: '(?i)(delivered .* to your order|your order for .* is complete)'
+  - setting: bounty_alerts
+    where: both
+    regex: '(?i)(bounty.*(placed|claimed|collected)|(placed|claimed|collected).*bounty)'
+
+# Particles hidden when the toggle is OFF (Bukkit Particle names).
+particle-rules:
+  totem_particles: [TOTEM_OF_UNDYING]
+  explosion_particles: [EXPLOSION, EXPLOSION_EMITTER]

@@ -1,0 +1,20 @@
+name: PlayerSettingsBridge
+version: 1.0.0
+main: dev.bridge.psb.PlayerSettingsBridge
+api-version: '1.21'
+description: Makes PlayerSettings toggles actually work with the other plugins
+depend: [PlayerSettings]
+softdepend: [ProtocolLib, TAB, PlaceholderAPI]
+
+commands:
+  psbridge:
+    description: PlayerSettingsBridge admin command
+    usage: /psbridge reload
+    permission: playersettingsbridge.admin
+
+permissions:
+  playersettingsbridge.admin:
+    default: op
+  playersettingsbridge.bypass:
+    description: Ignore other players' toggles (staff)
+    default: op
